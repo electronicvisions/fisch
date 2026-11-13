@@ -14,10 +14,11 @@ struct GENPYBIND(inline_base("*")) Timer : public halco::common::detail::BaseTyp
 };
 
 struct GENPYBIND(inline_base("*")) WaitUntil
-    : public halco::common::detail::BaseType<WaitUntil, uint32_t>
+    : public halco::common::detail::RantWrapper<WaitUntil, uint64_t, 0xFFFFFFFFFFFF, 0>
 {
-	constexpr explicit WaitUntil(uintmax_t value = 0) GENPYBIND(implicit_conversion) : base_t(value)
-	{}
+	constexpr explicit WaitUntil(uintmax_t value = 0) GENPYBIND(implicit_conversion) : rant_t(value)
+	{
+	}
 };
 
 } // namespace word_access_type
